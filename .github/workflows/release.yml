@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run zip
+      - run: npm run zip:firefox
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            ## Installation / 安装方式
+
+            - **Chrome / Edge / Brave / Arc**: Download `stay-signed-*-chrome.zip`, unzip it, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the unzipped folder.
+            - **Firefox**: Download `stay-signed-*-firefox.zip`, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select the `.zip` file.
+          files: |
+            .output/stay-signed-*-chrome.zip
+            .output/stay-signed-*-firefox.zip

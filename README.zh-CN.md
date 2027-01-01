@@ -10,14 +10,34 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/aidev0x/stay-signed/releases/latest"><strong>下载最新安装包</strong></a> ·
   <a href="./README.md">English</a>
 </p>
 
 ---
 
+## 安装方式
+
+直接从 [**GitHub Releases**](https://github.com/aidev0x/stay-signed/releases/latest) 下载预构建安装包即可，无需配置开发环境。
+
+### Chrome / Edge / Brave / Arc
+1. 前往 [Releases 页面](https://github.com/aidev0x/stay-signed/releases/latest) 下载 `stay-signed-x.y.z-chrome.zip` 并**解压**到一个不会轻易删除的目录。
+2. 在浏览器地址栏打开 `chrome://extensions`（Edge 打开 `edge://extensions`）。
+3. 开启右上角的**「开发者模式」**。
+4. 点击**「加载已解压的扩展程序」**，选择刚刚解压出来的文件夹即可完成安装。
+
+### Firefox
+1. 前往 [Releases 页面](https://github.com/aidev0x/stay-signed/releases/latest) 下载 `stay-signed-x.y.z-firefox.zip`。
+2. 在地址栏打开 `about:debugging#/runtime/this-firefox`。
+3. 点击**「临时载入附加组件…」**，选择下载的 `.zip` 文件（或解压后的 `manifest.json`）。
+
+> **提示**：建议将 **StaySigned** 固定（Pin）到浏览器工具栏，访问需要保持登录的网站时点击图标即可一键开启。
+
+---
+
 ## 为什么需要 StaySigned？
 
-不少网站（企业内网系统、路由器管理页、后台面板、论坛、SSO 系统等）使用 **Session Cookie**（无 `Expires` / `Max-Age` 属性，且通常带有 `HttpOnly` 标记）来保存登录态。一旦关闭浏览器再重新打开，这些登录信息就会被浏览器清空，导致每次都要重新登录。
+不少网站（网盘、企业内网系统、路由器管理页、后台面板、论坛、SSO 系统等）使用 **Session Cookie**（无 `Expires` / `Max-Age` 属性，且通常带有 `HttpOnly` 标记）来保存登录态。一旦彻底退出浏览器再重新打开，这些登录信息就会被浏览器清空，导致每次都要重新登录。
 
 **StaySigned** 仅对你**明确添加到白名单的网站**生效：
 
@@ -40,7 +60,7 @@ StaySigned 负责持久化**浏览器端**的 Session Cookie 与 `sessionStorage
 
 ---
 
-## 开发与构建
+## 从源码开发与构建
 
 ### 安装依赖与运行测试
 ```bash
@@ -49,31 +69,25 @@ npm test
 npm run typecheck
 ```
 
-### 构建 Chrome / Edge / Brave 版本（MV3）
+### 本地构建
 ```bash
+# Chrome / Edge / Brave (MV3) -> .output/chrome-mv3
 npm run build
-# 构建产物：.output/chrome-mv3
-```
-打开 `chrome://extensions` → 开启「开发者模式」→ 点击「加载已解压的扩展程序」→ 选择 `.output/chrome-mv3`。
 
-### 构建 Firefox 版本（MV3）
-```bash
+# Firefox (MV3) -> .output/firefox-mv3
 npm run build:firefox
-# 构建产物：.output/firefox-mv3
 ```
-打开 `about:debugging#/runtime/this-firefox` → 点击「临时载入附加组件」→ 选择 `.output/firefox-mv3/manifest.json`。
 
-### 打包发布 ZIP 与版本号自动递增
+### 版本号自动递增与自动发布 Release
 ```bash
-npm run zip
-npm run zip:firefox
-
 # 一键自动递增补丁版本号（如 1.0.1 -> 1.0.2）、运行测试并构建双端 ZIP：
 npm run release
-# 或仅递增版本号（patch / minor / major）：
-npm run bump
-npm run bump:minor
-npm run bump:major
+
+# 提交并推送版本标签，GitHub Actions 将自动构建并发布到 Releases：
+git add package.json package-lock.json
+git commit -m "chore: release v1.0.2"
+git tag v1.0.2
+git push origin main --tags
 ```
 
 ---
