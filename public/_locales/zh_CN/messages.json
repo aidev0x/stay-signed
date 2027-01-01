@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "StaySigned"
+  },
+  "extDescription": {
+    "message": "将指定网站的 Session 级登录态（Cookie 与可选 sessionStorage）持久化，关闭浏览器后依然保持登录。"
+  }
+}

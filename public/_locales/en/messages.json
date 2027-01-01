@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "StaySigned"
+  },
+  "extDescription": {
+    "message": "Persist session-level cookies and optional sessionStorage for your chosen websites so logins survive browser restarts."
+  }
+}
